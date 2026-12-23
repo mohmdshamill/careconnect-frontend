@@ -6,6 +6,7 @@ import { useAuth } from "../lib/auth";
 import { Assistant } from "./Assistant";
 import { Notifications } from "./Notifications";
 import { buttonClass } from "./ui";
+import { initials } from "./DashShell";
 
 export const Logo = () => (
   <Link to="/" className="flex items-center gap-2 font-display text-xl font-extrabold text-pine-800">
@@ -40,9 +41,12 @@ export function Layout() {
     `rounded-lg px-3 py-2 text-[15px] font-semibold ${isActive ? "bg-pine-100 text-pine-900" : "text-muted hover:text-ink"}`;
 
   const account = user ? (
-    <button onClick={logout} className={buttonClass("secondary", "sm")}>
-      <LogOut className="size-4" /> Log out
-    </button>
+    <>
+      <Link to="/profile" aria-label="My profile" title="My profile" className="grid size-9 place-items-center rounded-full bg-pine-800 text-xs font-extrabold text-white hover:bg-pine-700">{initials(user.name)}</Link>
+      <button onClick={logout} className={buttonClass("secondary", "sm")}>
+        <LogOut className="size-4" /> Log out
+      </button>
+    </>
   ) : (
     <>
       <Link to="/login" className={buttonClass("ghost", "sm")}>Log in</Link>

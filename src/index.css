@@ -35,7 +35,9 @@
     @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[15px] outline-none transition
       placeholder:text-muted/60 focus:border-pine-600 focus:ring-4 focus:ring-pine-100;
   }
-  .panel { @apply rounded-2xl border border-line bg-white p-5 sm:p-6; }
+  .panel { @apply rounded-2xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(15,35,40,.04),0_8px_24px_-12px_rgba(15,35,40,.12)] transition sm:p-6; }
+  .panel-lift:hover { @apply -translate-y-0.5 border-pine-200 shadow-[0_2px_4px_rgba(15,35,40,.05),0_16px_36px_-14px_rgba(15,35,40,.2)]; }
+  .glass { @apply rounded-2xl border border-line bg-white p-2.5 shadow-xl shadow-pine-900/15; }
   .shell { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
 
   /* Queue-token slip: the two halves are punched where they meet, at the tear line. */

@@ -1,4 +1,4 @@
-import { PageHeader } from "../../components/ui";
+import { DashTitle } from "../../components/DashShell";
 import { useAuth } from "../../lib/auth";
 import { DoctorPanel } from "./DoctorPanel";
 import { HospitalPanel } from "./HospitalPanel";
@@ -12,8 +12,8 @@ export function Partner() {
   ];
   return (
     <>
-      <PageHeader title={title}>Signed in as {user!.name}.</PageHeader>
-      <div className="shell space-y-6 py-8">
+      <DashTitle title={title}>Manage your listing, bookings and requests.</DashTitle>
+      <div className="space-y-6">
         {user!.role === "HOSPITAL" && <HospitalPanel />}
         {user!.role === "PHARMACY" && <PharmacyPanel />}
         {user!.role === "PROVIDER" && <ProviderPanel />}

@@ -28,7 +28,7 @@ export function Hospitals() {
 
   return (
     <>
-      <PageHeader title="Hospitals and doctors" image={images.hospital}>
+      <PageHeader eyebrow="Book a token" title="Hospitals and doctors" image={images.hospitalsHero}>
         Choose a hospital to see its doctors, free tokens and estimated waiting time.
       </PageHeader>
       <div className="shell py-8">
@@ -66,7 +66,7 @@ export function Hospitals() {
           <ul className="grid gap-5 md:grid-cols-2">
             {list?.map((h, i) => (
               <motion.li key={h.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 6) * 0.05 }}>
-                <Link to={`/hospitals/${h.id}`} className="panel block h-full transition hover:-translate-y-0.5 hover:border-pine-500 hover:shadow-lg">
+                <Link to={`/hospitals/${h.id}`} className="panel panel-lift block h-full">
                   <h2 className="text-xl">{h.name}</h2>
                   <p className="mt-1 flex items-start gap-1.5 text-sm text-muted">
                     <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden /> {h.address}, {h.city}

@@ -21,9 +21,9 @@ export function HospitalDetail() {
 
   return (
     <>
-      <PageHeader title={hospital.name} image={images.hospital}>
+      <PageHeader eyebrow="Hospital" title={hospital.name} image={images.hospitalsHero}>
         {hospital.description}
-        <span className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        <span className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
           <span className="flex items-center gap-1.5"><MapPin className="size-4" aria-hidden />{hospital.address}, {hospital.city}</span>
           <a href={`tel:${hospital.phone}`} className="flex items-center gap-1.5 font-semibold text-pine-700"><Phone className="size-4" aria-hidden />{hospital.phone}</a>
         </span>

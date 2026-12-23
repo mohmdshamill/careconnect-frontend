@@ -8,6 +8,7 @@ interface Auth {
   login: (email: string, password: string) => Promise<User>;
   register: (data: { name: string; email: string; phone: string; password: string; role: Role }) => Promise<User>;
   logout: () => void;
+  setUser: (user: User) => void;
 }
 
 const Context = createContext<Auth>(null!);
@@ -46,6 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         user,
         ready,
         logout,
+        setUser,
         login: (email, password) => start("/auth/login", { email, password }),
         register: (data) => start("/auth/register", data),
       }}

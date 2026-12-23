@@ -2,7 +2,8 @@ import { CalendarX, Check, HeartHandshake } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Alert, Badge, Button, buttonClass, Empty, PageHeader, Spinner } from "../components/ui";
+import { DashTitle } from "../components/DashShell";
+import { Alert, Badge, Button, buttonClass, Empty, Spinner } from "../components/ui";
 import { api } from "../lib/api";
 import { dateTime, label, money, niceDate, niceTime } from "../lib/format";
 import { useFetch } from "../lib/hooks";
@@ -12,8 +13,8 @@ export function MyBookings() {
   const [tab, setTab] = useState<"tokens" | "visits">("tokens");
   return (
     <>
-      <PageHeader title="My bookings">Your hospital tokens and home visit requests.</PageHeader>
-      <div className="shell max-w-4xl py-8">
+      <DashTitle title="My bookings">Your hospital tokens and home visit requests.</DashTitle>
+      <div>
         <div role="tablist" className="mb-6 inline-flex rounded-xl bg-pine-50 p-1">
           {(["tokens", "visits"] as const).map((t) => (
             <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`rounded-lg px-4 py-2 text-sm font-bold ${tab === t ? "bg-white shadow-sm" : "text-muted"}`}>

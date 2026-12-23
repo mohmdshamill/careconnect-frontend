@@ -86,15 +86,25 @@ export function Empty({ icon, title, children }: { icon: ReactNode; title: strin
   );
 }
 
-export function PageHeader({ title, children, image }: { title: string; children: ReactNode; image?: string }) {
+export function PageHeader({ title, children, image, eyebrow, actions }: { title: string; children?: ReactNode; image?: string; eyebrow?: string; actions?: ReactNode }) {
   return (
-    <header className="bg-pine-50">
-      <div className="shell flex items-center justify-between gap-8 py-9 sm:py-12">
-        <div className="max-w-2xl">
-          <h1 className="text-3xl sm:text-4xl">{title}</h1>
-          <p className="mt-2.5 text-muted">{children}</p>
+    <header className="shell pt-5 sm:pt-6">
+      <div className="relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-[2rem] bg-pine-800 shadow-[0_24px_60px_-28px_rgba(8,51,47,.55)] sm:min-h-[30rem]">
+        {image && <img src={image} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />}
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-linear-to-t from-black/45 to-transparent" aria-hidden />
+        <div className="grid items-end gap-6 p-4 sm:p-8 lg:grid-cols-[minmax(0,34rem)_1fr]">
+          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: "easeOut" }} className="rounded-3xl bg-white/90 p-6 shadow-xl shadow-black/20 backdrop-blur-md sm:p-8">
+            {eyebrow && (
+              <span className="mb-3 inline-flex items-center gap-2 rounded-full bg-pine-800 px-3.5 py-1 text-xs font-bold tracking-[0.14em] text-white uppercase">
+                <span className="size-1.5 rounded-full bg-marigold" aria-hidden />
+                {eyebrow}
+              </span>
+            )}
+            <h1 className="text-3xl leading-[1.08] text-pine-900 sm:text-4xl">{title}</h1>
+            {children && <div className="mt-3 text-[15px] text-muted sm:text-base">{children}</div>}
+          </motion.div>
+          {actions && <div className="lg:justify-self-end lg:w-full">{actions}</div>}
         </div>
-        {image && <img src={image} alt="" className="hidden h-32 w-56 shrink-0 rounded-2xl object-cover md:block" />}
       </div>
     </header>
   );

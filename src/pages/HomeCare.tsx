@@ -40,10 +40,10 @@ export function HomeCare() {
 
   return (
     <>
-      <PageHeader title="Checkup at home" image={images.homeCare}>
+      <PageHeader eyebrow="Home care" title="Checkup at home, without the queue" image={images.homeCareHero}>
         Choose a verified care team, tell them when and where, and follow the visit until it's done.
       </PageHeader>
-      <div className="shell grid gap-8 py-8 lg:grid-cols-2">
+      <div className="shell grid gap-8 py-10 lg:grid-cols-2">
         <section>
           <h2 className="mb-4 text-xl">Choose a provider</h2>
           <div className="mb-4 grid gap-3 sm:grid-cols-2">
@@ -59,7 +59,7 @@ export function HomeCare() {
           <ul className="space-y-3">
             {data?.map((p) => (
               <li key={p.id}>
-                <button onClick={() => setProviderId(p.id)} aria-pressed={providerId === p.id} className={`w-full rounded-2xl border-2 p-5 text-left transition ${providerId === p.id ? "border-pine-800 bg-pine-50" : "border-line hover:border-pine-500"}`}>
+                <button onClick={() => setProviderId(p.id)} aria-pressed={providerId === p.id} className={`w-full rounded-2xl border-2 bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg ${providerId === p.id ? "border-pine-800 bg-pine-50" : "border-line hover:border-pine-500"}`}>
                   <span className="flex items-center justify-between gap-3">
                     <b className="font-display text-lg">{p.name}</b>
                     {providerId === p.id && <CheckCircle2 className="size-5 text-pine-700" aria-hidden />}
@@ -78,7 +78,7 @@ export function HomeCare() {
           </ul>
         </section>
 
-        <section className="panel self-start">
+        <section className="panel self-start lg:sticky lg:top-20">
           <h2 className="mb-4 text-xl">Visit details</h2>
           {!user ? (
             <>

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { DashShell } from "./components/DashShell";
 import { Layout } from "./components/Layout";
 import { buttonClass, Spinner } from "./components/ui";
 import { useAuth } from "./lib/auth";
@@ -12,6 +13,7 @@ import { HospitalDetail } from "./pages/HospitalDetail";
 import { Hospitals } from "./pages/Hospitals";
 import { Medicines } from "./pages/Medicines";
 import { MyBookings } from "./pages/MyBookings";
+import { Profile } from "./pages/Profile";
 import { Partner } from "./pages/partner/Partner";
 
 function Protected({ roles, children }: { roles: Role[]; children: ReactNode }) {
@@ -34,9 +36,12 @@ export default function App() {
         <Route path="home-care" element={<HomeCare />} />
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
-        <Route path="bookings" element={<Protected roles={["PATIENT"]}><MyBookings /></Protected>} />
         <Route path="bookings/:id" element={<Protected roles={["PATIENT", "HOSPITAL"]}><BookingDetail /></Protected>} />
-        <Route path="partner" element={<Protected roles={["HOSPITAL", "PHARMACY", "PROVIDER", "DOCTOR"]}><Partner /></Protected>} />
+        <Route element={<Protected roles={["PATIENT", "HOSPITAL", "PHARMACY", "PROVIDER", "DOCTOR"]}><DashShell /></Protected>}>
+          <Route path="bookings" element={<Protected roles={["PATIENT"]}><MyBookings /></Protected>} />
+          <Route path="partner" element={<Protected roles={["HOSPITAL", "PHARMACY", "PROVIDER", "DOCTOR"]}><Partner /></Protected>} />
+          <Route path="profile" element={<Profile />} />
+        </Route>
         <Route
           path="*"
           element={
